@@ -30,7 +30,8 @@ There's also a great [Linux setup guide by DionKill](https://dionkill.github.io/
 *   FW 13.02 / FW 13.04 ✅
 *   FW 13.50 ✅
 *   FW 13.52 ✅
-*   FW 14.00(?)
+*   FW 14.00 ✅
+*   FW 14.02 (?)
 
 ## Info 
 The internal path by default is at: ``/data/linux/boot``, however it'll also check for ``/user/system/boot/`` in case it was not found.
