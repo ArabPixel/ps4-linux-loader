@@ -61,7 +61,11 @@
 #ifdef __14_00__
 #include "1400.h"
 #else
+#ifdef __14_02__
+#include "1402.h"
+#else
 #error "unsupported firmware"
+#endif
 #endif
 #endif
 #endif

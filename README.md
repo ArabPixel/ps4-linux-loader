@@ -1,10 +1,9 @@
-# ![PS4](https://img.shields.io/badge/-PS4-003791?style=flat&logo=PlayStation) Linux Payloads for FW 5.05 - 14.00
+# ![PS4](https://img.shields.io/badge/-PS4-003791?style=flat&logo=PlayStation) Linux Loader
 (Southbridge: Aeolia & Belize(2) & Baikal)
 
-**Linux-Payloads** kexec for PlayStation 4.
+**Linux Loader** kexec for PlayStation 4.
 
-The host with precompiled Linux payloads works well with GoldHEN's PayLoader. Just open the web browser and cache the host—it will also work offline too.
-[WebKitty](http://webkitty.arabpixel.net)
+The host with precompiled Linux payloads works well with any integrated payload loader in a HEN. Just open the web browser and cache the host—it will also work offline too: [WebKitty](http://webkitty.arabpixel.net)
 
 There's also a great [Linux setup guide by DionKill](https://dionkill.github.io/ps4-linux-tutorial/)
 
@@ -59,6 +58,7 @@ Control VRAM size via a plain text file containing a number in **MB** (not GB).
 | `512` | 512 MB
 | `1024` | 1 GB
 | `2048` | 2 GB
+| `2560` | 2.5 GB
 | `3072` | 3 GB
 | `4096` | 4 GB
 
@@ -82,6 +82,8 @@ Aeolia/Belize: ``console=uart8250,mmio32,0xd0340000``
 
 Baikal: ``console=uart8250,mmio32,0xC890E000``
 
+> Note: trying to load this loader through a webkit exploit will crash the webkit process, however it works fine through any other exploit method.
+
 
 ## How to Compile
     git clone https://github.com/ps4-linux/ps4-linux-loader
@@ -91,16 +93,20 @@ Baikal: ``console=uart8250,mmio32,0xC890E000``
 
 ## Credits
 * marcan, shuffle2, eeply, rancido, valeryy, ethylamine, Joonie86 (Linux)
-* sleirsgoevy (for the script and better exploit FW 672) 
+* sleirsgoevy (For the script and better exploit FW 672) 
 * AlAzif / KiwiDog / Specter / Celesteblue / ChendoChap / zecoxao / SocraticBliss / ctn123 (Exploit and Fun Stuff for the Console)
 * bestpig / EchoStretch / EinTim23 / tihmstar / ArabPixel (Offsets)
-* rmuxnet / ArabPixel (for making this loader firmware/southbridge agnostic)
+* rmuxnet / ArabPixel (For making this loader firmware/southbridge agnostic)
 * ps4boot (For the original project)
 * Contributors
 * others ...
 
 
 ## Change log
+- PS4 14.02 Support [v25.3](https://github.com/ps4-linux/ps4-linux-loader/releases/tag/v25.3)
+
+- PS4 14.00 Support [v25.2](https://github.com/ps4-linux/ps4-linux-loader/releases/tag/v25.2)
+
 - PS4 13.52 Support + Edid fix. [v25](https://github.com/ps4-linux/ps4-linux-loader/releases/tag/v25)
 
 - PS4 13.04 & 13.50 Support. [v24b.1](https://github.com/ps4-linux/ps4-linux-loader/releases/tag/v24b.1)
