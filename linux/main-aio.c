@@ -395,10 +395,19 @@ int main(void)
         for (int i = 0; i < (int)cmdline_size; i++)
             if (cmdline[i] == '\n') { cmdline[i] = '\0'; break; }
     } else {
-        cmdline = "panic=0 clocksource=tsc consoleblank=0 net.ifnames=0 "
-                  "radeon.dpm=0 amdgpu.dpm=0 drm.debug=0 "
-                  "console=ttyS0,115200n8 console=tty0 "
-                  "video=HDMI-A-1:1920x1080@60";
+        switch ((sb_val >> 16) & 0xFF) {
+        case SB_BAIKAL:
+            cmdline = "amdgpu.dc=0 console=uart8250,mmio32,0xC890E000 console=tty0";
+            break;
+        case SB_AEOLIA:
+        case SB_BELIZE:
+        case SB_BELIZE2:
+            cmdline = "amdgpu.dc=0 console=uart8250,mmio32,0xd0340000 console=tty0";
+            break;
+        default:
+            cmdline = "amdgpu.dc=0 console=tty0";
+            break;
+        }
     }
 
     L("vram.txt", &vramstr, &vramstr_size, 0);
