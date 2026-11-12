@@ -13,6 +13,7 @@
 #include "x86.h"
 #include "kexec.h"
 #include "firmware.h"
+#include "bond_capture.h"
 #include "string.h"
 #include "acpi.h"
 #include "../sb_detect.h"
@@ -110,6 +111,7 @@ int sys_kexec(void *td, struct sys_kexec_args *uap)
     void *image = NULL;
     void *initramfs = NULL;
     size_t firmware_size = 0;
+    size_t initramfs_alloc_size = 0;
     struct boot_params *bp = NULL;
     size_t cmd_line_maxlen = 0;
     char *cmd_line = NULL;
@@ -177,7 +179,13 @@ int sys_kexec(void *td, struct sys_kexec_args *uap)
     }
 
     // Copy in initramfs
-    initramfs = kernel_alloc_contig(initramfs_size + FW_CPIO_SIZE);
+    size_t bond_reserve = bond_reserve_size(fw_ver);
+    if (initramfs_size > ~(size_t)0 - FW_CPIO_SIZE - bond_reserve) {
+        err = EINVAL;
+        goto cleanup;
+    }
+    initramfs_alloc_size = initramfs_size + FW_CPIO_SIZE + bond_reserve;
+    initramfs = kernel_alloc_contig(initramfs_alloc_size);
     if (!initramfs) {
         kern.printf("Failed to allocate initramfs\n");
         err = ENOMEM;
@@ -199,6 +207,9 @@ int sys_kexec(void *td, struct sys_kexec_args *uap)
         }
     }
     initramfs_size += firmware_size;
+    if (bond_reserve)
+        initramfs_size = bond_append_to_initramfs(initramfs, initramfs_size, fw_ver,
+                                                  kern.kern_base);
 
     // Copy in cmdline
     cmd_line_maxlen = ((struct boot_params *)image)->hdr.cmdline_size + 1;
@@ -260,7 +271,7 @@ cleanup:
     kernel_free_contig(cmd_line, cmd_line_maxlen);
     kernel_free_contig(bp, sizeof(*bp));
     kernel_free_contig(image, uap->image_size);
-    kernel_free_contig(initramfs, uap->initramfs_size);
+    kernel_free_contig(initramfs, initramfs_alloc_size);
     return err;
 
     copyout(NULL, NULL, 0);
