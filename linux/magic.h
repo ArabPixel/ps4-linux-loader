@@ -782,4 +782,40 @@
 #define kern_off_pstate_before_shutdown 0x3A31B0
 #define kern_off_set_nclk_mem_spd 0x4377D0
 
+// 14.04
+#elif defined PS4_14_04 //ArabPixel
+#define kern_off_printf 0x2E0A90
+#define kern_off_snprintf 0x2E0D90
+#define kern_off_copyin 0x2BDCB0
+#define kern_off_copyout 0x2BDBC0
+#define kern_off_copyinstr 0x2BE160
+#define kern_off_kmem_alloc_contig 0x24DB50
+#define kern_off_kmem_free 0x466A60
+#define kern_off_pmap_extract 0x573D0
+#define kern_off_pmap_protect 0x58570
+#define kern_off_sched_pin 0x231D80
+#define kern_off_sched_unpin 0x231DA0
+#define kern_off_smp_rendezvous 0x1ADA30
+#define kern_off_smp_no_rendevous_barrier 0x1AD830
+#define kern_off_icc_query_nowait 0x448980
+#define kern_off_kernel_map 0x22d1d50
+#define kern_off_sysent 0x1102b70
+#define kern_off_kernel_pmap_store 0x1b2c3a0
+#define kern_off_Starsha_UcodeInfo 0x0
+#define kern_off_gpu_devid_is_9924 0x4AD3F0
+#define kern_off_gc_get_fw_info 0x4BBDA0
+#define kern_off_pml4pml4i 0x1b2c390
+#define kern_off_dmpml4i 0x1b2c394
+#define kern_off_dmpdpi 0x1b2c398
+#define kern_off_eap_hdd_key 0x26c4cf0
+#define kern_off_edid 0x275e148
+#define kern_off_wlanbt 0x4798A0
+#define kern_off_kern_reboot 0x3A2B30
+#define kern_off_set_gpu_freq 0x4BA8E0
+#define kern_off_set_pstate 0x4BCCB0
+#define kern_off_update_vddnp 0x4BAE80
+#define kern_off_set_cu_power_gate 0x4BB290
+#define kern_off_pstate_before_shutdown 0x3A3120
+#define kern_off_set_nclk_mem_spd 0x437740
+
 #endif
