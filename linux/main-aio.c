@@ -375,9 +375,8 @@ static int gpu_mode_probe_kernel(void *td, struct gpu_mode_call *call)
 static int read_gpu_mode(u32 *is_pro)
 {
     struct gpu_mode_probe probe = {0, 0, 0};
-    struct gpu_mode_call call = {0, &probe};
 
-    kexec(gpu_mode_probe_kernel, &call);
+    kexec(gpu_mode_probe_kernel, &probe);
     if (is_pro)
         *is_pro = probe.is_pro;
     return probe.valid ? (int)probe.mode : -1;
