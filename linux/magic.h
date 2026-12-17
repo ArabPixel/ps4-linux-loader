@@ -795,8 +795,8 @@
 #define kern_off_pmap_protect 0x58570
 #define kern_off_sched_pin 0x231D80
 #define kern_off_sched_unpin 0x231DA0
-#define kern_off_smp_rendezvous 0x1ADA30
-#define kern_off_smp_no_rendevous_barrier 0x1AD830
+#define kern_off_smp_rendezvous 0x1ADA10
+#define kern_off_smp_no_rendevous_barrier 0x1AD820
 #define kern_off_icc_query_nowait 0x448980
 #define kern_off_kernel_map 0x22d1d50
 #define kern_off_sysent 0x1102b70
