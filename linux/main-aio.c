@@ -308,26 +308,103 @@ void kernel_main(void)
 #define HDD_SECOND_BOOT_PATH "/user/system/boot/"
 #endif
 
-int get_sb_id() {
-    static t_sysctlbyname p_sysctlbyname = NULL;
+static t_sysctlbyname get_sysctlbyname_fn(void)
+{
+    static t_sysctlbyname fn = NULL;
 
-    if (!p_sysctlbyname) {
-        // Resolve it from libkernel.sprx which is always loaded
-        void* handle = dlopen("libkernel.sprx", 0); 
+    if (!fn) {
+        void* handle = dlopen("libkernel.sprx", 0);
         if (!handle) handle = dlopen("/system/common/lib/libkernel.sprx", 0);
-        
-        p_sysctlbyname = (t_sysctlbyname)dlsym(handle, "sysctlbyname");
+        if (handle)
+            fn = (t_sysctlbyname)dlsym(handle, "sysctlbyname");
     }
+    return fn;
+}
 
-    if (p_sysctlbyname) {
+int get_sb_id() {
+    t_sysctlbyname sysctl_fn = get_sysctlbyname_fn();
+
+    if (sysctl_fn) {
         uint32_t id = 0;
         size_t len = sizeof(id);
-        // Call the resolved function pointer
-        if (p_sysctlbyname("hw.sce_subsys_subid", &id, &len, NULL, 0) == 0) {
+        if (sysctl_fn("hw.sce_subsys_subid", &id, &len, NULL, 0) == 0) {
             return (int)id;
         }
     }
     return -1;
+}
+
+struct gpu_mode_probe {
+    u32 mode;
+    u32 valid;
+    u32 is_pro;
+};
+
+struct gpu_mode_call {
+    void *handler;
+    struct gpu_mode_probe *probe;
+};
+
+static inline u64 read_msr_64(u32 msr)
+{
+    u32 lo, hi;
+
+    asm volatile("rdmsr" : "=a"(lo), "=d"(hi) : "c"(msr));
+    return ((u64)hi << 32) | lo;
+}
+
+static int gpu_mode_probe_kernel(void *td, struct gpu_mode_call *call)
+{
+    struct gpu_mode_probe *probe = call->probe;
+    u64 kbase = read_msr_64(0xc0000082) - g_fw->xfast_syscall;
+    u32 ml4 = *(volatile u32 *)(kbase + g_fw->dmpml4i);
+    u32 dpi = *(volatile u32 *)(kbase + g_fw->dmpdpi);
+
+    (void)td;
+    probe->is_pro = ((int (*)(void))(kbase + g_fw->gpu_is_9924))() ? 1 : 0;
+    if (ml4 < 256 || ml4 > 511 || dpi > 511) {
+        probe->valid = 0;
+        return 0;
+    }
+    u64 dmap = 0xffff800000000000ULL | ((u64)ml4 << 39) | ((u64)dpi << 30);
+    probe->mode = ((volatile u32 *)(dmap + 0xe4800000ULL))[0x203e];
+    probe->valid = 1;
+    return 0;
+}
+
+static int read_gpu_mode(u32 *is_pro)
+{
+    struct gpu_mode_probe probe = {0, 0, 0};
+
+    kexec(gpu_mode_probe_kernel, &probe);
+    if (is_pro)
+        *is_pro = probe.is_pro;
+    return probe.valid ? (int)probe.mode : -1;
+}
+
+static void enable_full_neo(void)
+{
+    u32 is_pro = 0;
+    int mode = read_gpu_mode(&is_pro);
+
+    if (!is_pro)
+        return;
+    if (mode >= 0 && (mode & 3) == 0)
+        return;
+    int v = 1;
+    t_sysctlbyname sysctl_fn = get_sysctlbyname_fn();
+    if (!sysctl_fn || sysctl_fn("kern.neomode_switch", NULL, NULL, &v, sizeof(v)) != 0)
+        return;
+    struct timespec ts = {0, 100000000};
+    for (int i = 0; i < 100; i++) {
+        nanosleep(&ts, NULL);
+        mode = read_gpu_mode(NULL);
+        if (mode >= 0 && (mode & 3) == 0) {
+            alert("PS4 Pro: 4 shader engines enabled.");
+            return;
+        }
+    }
+    alert("PS4 Pro: GPU mode switch failed.");
 }
 
 const char* GetSouthbridgeName(int val) {
@@ -424,6 +501,8 @@ int main(void)
     } else {
         vram_mb = VRAM_MB_DEFAULT;
     }
+
+    enable_full_neo();
 
     // Launch kernel exploit → kernel_main()
     kexec(kernel_main, (void *)0);
