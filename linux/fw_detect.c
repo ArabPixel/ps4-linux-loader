@@ -146,18 +146,19 @@ fail:
 }
 
 /*
- * normalize_fw_ver — map BCD alias versions to their canonical base.
- *
- * The offset table is keyed on the canonical base version.  Alias
- * versions (e.g. 7.01, 7.02) share identical kernel offsets with the
+ * Alias versions (e.g. 7.01, 7.02) share identical kernel offsets with the
  * base (7.00) and therefore map to it.
- *
- * Note: 13.02 is a DISTINCT firmware with its own offset entry and is
- * NOT aliased to 1300 — it passes through unchanged.
  */
 u16 normalize_fw_ver(u16 raw_fw)
 {
     switch (raw_fw) {
+        case 602:
+            return 600;
+        case 651:
+            return 650;
+        case 671:
+        case 672:
+            return 670;
         case 701:
         case 702:
             return 700;
@@ -171,9 +172,9 @@ u16 normalize_fw_ver(u16 raw_fw)
             return 850;
         case 904:
             return 903;
-        case 950:
         case 951:
-            return 960;
+        case 960:
+            return 950;
         case 1001:
             return 1000;
         case 1070:

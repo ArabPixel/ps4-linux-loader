@@ -33,7 +33,115 @@
 #define kern_off_pstate_before_shutdown 0x10D97E
 #define kern_off_set_nclk_mem_spd 0x30C270
 
-#elif defined PS4_6_72 //ethylamine Joonie86 mircoho
+// 6.00, 6.02
+#elif defined PS4_6_00
+#define kern_off_printf 0x307DF0
+#define kern_off_snprintf 0x308100
+#define kern_off_copyin 0x1148F0
+#define kern_off_copyout 0x114800
+#define kern_off_copyinstr 0x114DA0
+#define kern_off_kmem_alloc_contig 0x9EC00
+#define kern_off_kmem_free 0x2705D0
+#define kern_off_pmap_extract 0x2E91E0
+#define kern_off_pmap_protect 0x2EBAA0
+#define kern_off_sched_pin 0x40DA50
+#define kern_off_sched_unpin 0x40DA60
+#define kern_off_smp_rendezvous 0x1D7ED0
+#define kern_off_smp_no_rendevous_barrier 0x1D7C90
+#define kern_off_icc_query_nowait 0x43F6F0
+#define kern_off_kernel_map 0x21C7D88
+#define kern_off_sysent 0x111B540
+#define kern_off_kernel_pmap_store 0x21D5638
+#define kern_off_Starsha_UcodeInfo 0
+#define kern_off_gpu_devid_is_9924 0x4D32C0
+#define kern_off_gc_get_fw_info 0x4D16D0
+#define kern_off_pml4pml4i 0x21D5628
+#define kern_off_dmpml4i 0x21D562C
+#define kern_off_dmpdpi 0x21D5630
+#define kern_off_eap_hdd_key 0x26C8C60
+#define kern_off_edid 0x2750334
+#define kern_off_wlanbt 0x26E720
+#define kern_off_kern_reboot 0x1D45E0
+#define kern_off_set_gpu_freq 0x4D0180
+#define kern_off_set_pstate 0x4D25F0
+#define kern_off_update_vddnp 0x4D0760
+#define kern_off_set_cu_power_gate 0x4D0B80
+#define kern_off_pstate_before_shutdown 0x1D4BDE
+#define kern_off_set_nclk_mem_spd 0x457E50
+
+#elif defined PS4_6_20
+#define kern_off_printf 0x307E10
+#define kern_off_snprintf 0x308120
+#define kern_off_copyin 0x1148F0
+#define kern_off_copyout 0x114800
+#define kern_off_copyinstr 0x114DA0
+#define kern_off_kmem_alloc_contig 0x9EC00
+#define kern_off_kmem_free 0x2705F0
+#define kern_off_pmap_extract 0x2E9200
+#define kern_off_pmap_protect 0x2EBAC0
+#define kern_off_sched_pin 0x40DA70
+#define kern_off_sched_unpin 0x40DA80
+#define kern_off_smp_rendezvous 0x1D7ED0
+#define kern_off_smp_no_rendevous_barrier 0x1D7C90
+#define kern_off_icc_query_nowait 0x43F710
+#define kern_off_kernel_map 0x21CBD88
+#define kern_off_sysent 0x111F540
+#define kern_off_kernel_pmap_store 0x21D9638
+#define kern_off_Starsha_UcodeInfo 0
+#define kern_off_gpu_devid_is_9924 0x4D32E0
+#define kern_off_gc_get_fw_info 0x4D16F0
+#define kern_off_pml4pml4i 0x21D9628
+#define kern_off_dmpml4i 0x21D962C
+#define kern_off_dmpdpi 0x21D9630
+#define kern_off_eap_hdd_key 0x26CCC60
+#define kern_off_edid 0x2754334
+#define kern_off_wlanbt 0x26E740
+#define kern_off_kern_reboot 0x1D45E0
+#define kern_off_set_gpu_freq 0x4D01A0
+#define kern_off_set_pstate 0x4D2610
+#define kern_off_update_vddnp 0x4D0780
+#define kern_off_set_cu_power_gate 0x4D0BA0
+#define kern_off_pstate_before_shutdown 0x1D4BDE
+#define kern_off_set_nclk_mem_spd 0x457E70
+
+// 6.50, 6.51
+#elif defined PS4_6_50
+#define kern_off_printf 0x122ED0
+#define kern_off_snprintf 0x1231E0
+#define kern_off_copyin 0x3C13F0
+#define kern_off_copyout 0x3C1300
+#define kern_off_copyinstr 0x3C18A0
+#define kern_off_kmem_alloc_contig 0xB71C0
+#define kern_off_kmem_free 0x250550
+#define kern_off_pmap_extract 0x4E420
+#define kern_off_pmap_protect 0x50F50
+#define kern_off_sched_pin 0x446680
+#define kern_off_sched_unpin 0x446690
+#define kern_off_smp_rendezvous 0x2C9010
+#define kern_off_smp_no_rendevous_barrier 0x2C8DD0
+#define kern_off_icc_query_nowait 0x3F290
+#define kern_off_kernel_map 0x220DFC0
+#define kern_off_sysent 0x111D000
+#define kern_off_kernel_pmap_store 0x1BB7880
+#define kern_off_Starsha_UcodeInfo 0
+#define kern_off_gpu_devid_is_9924 0x4E7F20
+#define kern_off_gc_get_fw_info 0x4E16A0
+#define kern_off_pml4pml4i 0x1BB7870
+#define kern_off_dmpml4i 0x1BB7874
+#define kern_off_dmpdpi 0x1BB7878
+#define kern_off_eap_hdd_key 0x26DCCD0
+#define kern_off_edid 0x2764100
+#define kern_off_wlanbt 0x1CD9D0
+#define kern_off_kern_reboot 0x2069A0
+#define kern_off_set_gpu_freq 0x4E0180
+#define kern_off_set_pstate 0x4FBF30
+#define kern_off_update_vddnp 0x4E0760
+#define kern_off_set_cu_power_gate 0x4E0B70
+#define kern_off_pstate_before_shutdown 0x206F9E
+#define kern_off_set_nclk_mem_spd 0x199FE0
+
+// 6.70, 6.71, 6.72
+#elif defined PS4_6_70 //ethylamine Joonie86 mircoho
 #define kern_off_printf 0x123280
 #define kern_off_snprintf 0x123590
 #define kern_off_copyin 0x3C17A0
@@ -284,7 +392,7 @@
 #define kern_off_set_nclk_mem_spd 0
 
 // 9.50 & 9.51 & 9.60
-#elif defined PS4_9_60 //Eintim23
+#elif defined PS4_9_50 //Eintim23
 #define kern_off_printf	0x205470
 #define kern_off_snprintf 0x205770
 #define kern_off_copyin	0x201EB0
@@ -817,5 +925,41 @@
 #define kern_off_set_cu_power_gate 0x4BB290
 #define kern_off_pstate_before_shutdown 0x3A3120
 #define kern_off_set_nclk_mem_spd 0x437740
+
+// 14.05
+#elif defined PS4_14_05 //ArabPixel
+#define kern_off_printf 0x2E1280
+#define kern_off_snprintf 0x2E1580
+#define kern_off_copyin 0x2BE4A0
+#define kern_off_copyout 0x2BE3B0
+#define kern_off_copyinstr 0x2BE950
+#define kern_off_kmem_alloc_contig 0x24E340
+#define kern_off_kmem_free 0x467CB0
+#define kern_off_pmap_extract 0x57750
+#define kern_off_pmap_protect 0x588F0
+#define kern_off_sched_pin 0x232570
+#define kern_off_sched_unpin 0x231DA0
+#define kern_off_smp_rendezvous 0x1ADA10
+#define kern_off_smp_no_rendevous_barrier 0x1ADE40
+#define kern_off_icc_query_nowait 0x449BD0
+#define kern_off_kernel_map 0x22d1d50
+#define kern_off_sysent 0x1102b70
+#define kern_off_kernel_pmap_store 0x1b2c3a0
+#define kern_off_Starsha_UcodeInfo 0x0
+#define kern_off_gpu_devid_is_9924 0x4AE640
+#define kern_off_gc_get_fw_info 0x4BCFF0
+#define kern_off_pml4pml4i 0x1b2c390
+#define kern_off_dmpml4i 0x1b2c394
+#define kern_off_dmpdpi 0x1b2c398
+#define kern_off_eap_hdd_key 0x26c4cf0
+#define kern_off_edid 0x275e148
+#define kern_off_wlanbt 0x47AAF0
+#define kern_off_kern_reboot 0x3A3660
+#define kern_off_set_gpu_freq 0x4BBB30
+#define kern_off_set_pstate 0x4BDF00
+#define kern_off_update_vddnp 0x4BC0D0
+#define kern_off_set_cu_power_gate 0x4BC4E0
+#define kern_off_pstate_before_shutdown 0x3A3C50
+#define kern_off_set_nclk_mem_spd 0x438990
 
 #endif

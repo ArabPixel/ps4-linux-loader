@@ -1,92 +1,57 @@
-#ifdef __5_05__
+#if defined(PS4_5_05)
 #include "505.h"
-#else
-#ifdef __6_72__
-#include "672.h"
-#else
-#ifdef __7_00__
+#elif defined(PS4_6_00)
+#include "600.h"
+#elif defined(PS4_6_20)
+#include "620.h"
+#elif defined(PS4_6_50)
+#include "650.h"
+#elif defined(PS4_6_70)
+#include "670.h"
+#elif defined(PS4_7_00)
 #include "700.h"
-#else
-#ifdef __7_50__
+#elif defined(PS4_7_50)
 #include "750.h"
-#else
-#ifdef __8_00__
+#elif defined(PS4_8_00)
 #include "800.h"
-#else
-#ifdef __8_50__
+#elif defined(PS4_8_50)
 #include "850.h"
-#else
-#ifdef __9_00__
+#elif defined(PS4_9_00)
 #include "900.h"
-#else
-#ifdef __9_03__
+#elif defined(PS4_9_03)
 #include "903.h"
-#else
-#ifdef __9_60__
-#include "960.h"
-#else
-#ifdef __10_00__
+#elif defined(PS4_9_50)
+#include "950.h"
+#elif defined(PS4_10_00)
 #include "1000.h"
-#else
-#ifdef __10_50__
+#elif defined(PS4_10_50)
 #include "1050.h"
-#else
-#ifdef __11_00__
+#elif defined(PS4_11_00)
 #include "1100.h"
-#else
-#ifdef __11_02__
+#elif defined(PS4_11_02)
 #include "1102.h"
-#else
-#ifdef __11_50__
+#elif defined(PS4_11_50)
 #include "1150.h"
-#else
-#ifdef __12_00__
+#elif defined(PS4_12_00)
 #include "1200.h"
-#else
-#ifdef __12_50__
+#elif defined(PS4_12_50)
 #include "1250.h"
-#else
-#ifdef __13_00__
+#elif defined(PS4_13_00)
 #include "1300.h"
-#else
-#ifdef __13_02__
+#elif defined(PS4_13_02)
 #include "1302.h"
-#else
-#ifdef __13_50__
+#elif defined(PS4_13_50)
 #include "1350.h"
-#else
-#ifdef __13_52__
+#elif defined(PS4_13_52)
 #include "1352.h"
-#else
-#ifdef __14_00__
+#elif defined(PS4_14_00)
 #include "1400.h"
-#else
-#ifdef __14_02__
+#elif defined(PS4_14_02)
 #include "1402.h"
-#else
-#ifdef __14_04__
+#elif defined(PS4_14_04)
 #include "1404.h"
+#elif defined(PS4_14_05)
+#include "1405.h"
 #else
 #error "unsupported firmware"
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
 #endif

@@ -51,14 +51,17 @@ static void log_msg(const char *msg)
 
 // Universal kexec blobs
 asm("kexec_505:\n.incbin \"kexec-build/505/kexec.bin\"\nkexec_505_end:\n");
-asm("kexec_672:\n.incbin \"kexec-build/672/kexec.bin\"\nkexec_672_end:\n");
+asm("kexec_600:\n.incbin \"kexec-build/600/kexec.bin\"\nkexec_600_end:\n");
+asm("kexec_620:\n.incbin \"kexec-build/620/kexec.bin\"\nkexec_620_end:\n");
+asm("kexec_650:\n.incbin \"kexec-build/650/kexec.bin\"\nkexec_650_end:\n");
+asm("kexec_670:\n.incbin \"kexec-build/670/kexec.bin\"\nkexec_670_end:\n");
 asm("kexec_700:\n.incbin \"kexec-build/700/kexec.bin\"\nkexec_700_end:\n");
 asm("kexec_750:\n.incbin \"kexec-build/750/kexec.bin\"\nkexec_750_end:\n");
 asm("kexec_800:\n.incbin \"kexec-build/800/kexec.bin\"\nkexec_800_end:\n");
 asm("kexec_850:\n.incbin \"kexec-build/850/kexec.bin\"\nkexec_850_end:\n");
 asm("kexec_900:\n.incbin \"kexec-build/900/kexec.bin\"\nkexec_900_end:\n");
 asm("kexec_903:\n.incbin \"kexec-build/903/kexec.bin\"\nkexec_903_end:\n");
-asm("kexec_960:\n.incbin \"kexec-build/960/kexec.bin\"\nkexec_960_end:\n");
+asm("kexec_950:\n.incbin \"kexec-build/950/kexec.bin\"\nkexec_950_end:\n");
 asm("kexec_1000:\n.incbin \"kexec-build/1000/kexec.bin\"\nkexec_1000_end:\n");
 asm("kexec_1050:\n.incbin \"kexec-build/1050/kexec.bin\"\nkexec_1050_end:\n");
 asm("kexec_1100:\n.incbin \"kexec-build/1100/kexec.bin\"\nkexec_1100_end:\n");
@@ -73,17 +76,21 @@ asm("kexec_1352:\n.incbin \"kexec-build/1352/kexec.bin\"\nkexec_1352_end:\n");
 asm("kexec_1400:\n.incbin \"kexec-build/1400/kexec.bin\"\nkexec_1400_end:\n");
 asm("kexec_1402:\n.incbin \"kexec-build/1402/kexec.bin\"\nkexec_1402_end:\n");
 asm("kexec_1404:\n.incbin \"kexec-build/1404/kexec.bin\"\nkexec_1404_end:\n");
+asm("kexec_1405:\n.incbin \"kexec-build/1405/kexec.bin\"\nkexec_1405_end:\n");
 
 /* Forward declarations for all blob symbols */
 extern char kexec_505[], kexec_505_end[];
-extern char kexec_672[], kexec_672_end[];
+extern char kexec_600[], kexec_600_end[];
+extern char kexec_620[], kexec_620_end[];
+extern char kexec_650[], kexec_650_end[];
+extern char kexec_670[], kexec_670_end[];
 extern char kexec_700[], kexec_700_end[];
 extern char kexec_750[], kexec_750_end[];
 extern char kexec_800[], kexec_800_end[];
 extern char kexec_850[], kexec_850_end[];
 extern char kexec_900[], kexec_900_end[];
 extern char kexec_903[], kexec_903_end[];
-extern char kexec_960[], kexec_960_end[];
+extern char kexec_950[], kexec_950_end[];
 extern char kexec_1000[], kexec_1000_end[];
 extern char kexec_1050[], kexec_1050_end[];
 extern char kexec_1100[], kexec_1100_end[];
@@ -98,6 +105,7 @@ extern char kexec_1352[], kexec_1352_end[];
 extern char kexec_1400[], kexec_1400_end[];
 extern char kexec_1402[], kexec_1402_end[];
 extern char kexec_1404[], kexec_1404_end[];
+extern char kexec_1405[], kexec_1405_end[];
 
 // Globals set by main() and used by kernel_main()
 // kernel_main() runs in kernel context but can still read
@@ -129,14 +137,17 @@ static void get_kexec_blob(u16 norm_fw, char **start, char **end)
 {
     switch (norm_fw) {
     case  505: *start = kexec_505;  *end = kexec_505_end;  break;
-    case  672: *start = kexec_672;  *end = kexec_672_end;  break;
+    case  600: *start = kexec_600;  *end = kexec_600_end;  break;
+    case  620: *start = kexec_620;  *end = kexec_620_end;  break;
+    case  650: *start = kexec_650;  *end = kexec_650_end;  break;
+    case  670: *start = kexec_670;  *end = kexec_670_end;  break;
     case  700: *start = kexec_700;  *end = kexec_700_end;  break;
     case  750: *start = kexec_750;  *end = kexec_750_end;  break;
     case  800: *start = kexec_800;  *end = kexec_800_end;  break;
     case  850: *start = kexec_850;  *end = kexec_850_end;  break;
     case  900: *start = kexec_900;  *end = kexec_900_end;  break;
     case  903: *start = kexec_903;  *end = kexec_903_end;  break;
-    case  960: *start = kexec_960;  *end = kexec_960_end;  break;
+    case  950: *start = kexec_950;  *end = kexec_950_end;  break;
     case 1000: *start = kexec_1000; *end = kexec_1000_end; break;
     case 1050: *start = kexec_1050; *end = kexec_1050_end; break;
     case 1100: *start = kexec_1100; *end = kexec_1100_end; break;
@@ -151,6 +162,7 @@ static void get_kexec_blob(u16 norm_fw, char **start, char **end)
     case 1400: *start = kexec_1400; *end = kexec_1400_end; break;
     case 1402: *start = kexec_1402; *end = kexec_1402_end; break;
     case 1404: *start = kexec_1404; *end = kexec_1404_end; break;
+    case 1405: *start = kexec_1405; *end = kexec_1405_end; break;
     default:   *start = (char *)0;  *end = (char *)0;      break;
     }
 }

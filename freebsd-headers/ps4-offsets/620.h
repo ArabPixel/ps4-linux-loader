@@ -1,0 +1,14 @@
+#pragma once
+#define kernel_offset_xfast_syscall 0x1c0
+#define kernel_offset_allproc 0x22FBCD0
+#define kernel_offset_vmspace_acquire_ref 0x34D0B0
+#define kernel_offset_vmspace_free 0x34CEE0
+#define kernel_offset_printf 0x307E10
+#define kernel_offset_kmem_alloc 0x270420
+#define kernel_offset_kernel_map 0x21CBD88
+#define kernel_offset_sysent 0x111F540
+#define kernel_offset_proc_rwmem 0x13E7A0
+#define kernel_offset_copyin 0x1148F0
+
+#define kernel_patch_kmem_alloc_1 0x2704E8
+#define kernel_patch_kmem_alloc_2 0x2704F6

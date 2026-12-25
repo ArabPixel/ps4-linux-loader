@@ -11,7 +11,10 @@ There's also a great [Linux setup guide by DionKill](https://dionkill.github.io/
 # Supported Firmwares
 
 *   FW 5.05 ✅
-*   FW 6.72 ✅
+*   FW 6.00 / 6.02
+*   FW 6.20
+*   FW 6.50 / 6.51
+*   FW 6.70 / 6.71 / 6.72
 *   FW 7.00 / 7.01 / 7.02 ✅
 *   FW 7.50 / 7.51 / 7.55 ✅ 
 *   FW 8.00 / 8.01 / 8.03 ✅
@@ -33,6 +36,7 @@ There's also a great [Linux setup guide by DionKill](https://dionkill.github.io/
 *   FW 14.00 ✅
 *   FW 14.02 ✅
 *   FW 14.04 ✅
+*   FW 14.05 ✅
 
 ## Info 
 The internal path by default is at: ``/data/linux/boot``, however it'll also check for ``/user/system/boot/`` in case it was not found.
