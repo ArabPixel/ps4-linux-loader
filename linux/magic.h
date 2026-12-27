@@ -938,8 +938,8 @@
 #define kern_off_pmap_extract 0x57750
 #define kern_off_pmap_protect 0x588F0
 #define kern_off_sched_pin 0x232570
-#define kern_off_sched_unpin 0x231DA0
-#define kern_off_smp_rendezvous 0x1ADA10
+#define kern_off_sched_unpin 0x232590
+#define kern_off_smp_rendezvous 0x1AE030
 #define kern_off_smp_no_rendevous_barrier 0x1ADE40
 #define kern_off_icc_query_nowait 0x449BD0
 #define kern_off_kernel_map 0x22d1d50
