@@ -195,6 +195,67 @@ int read_file(char *path, char **ptr, unsigned long long *sz)
     return 0;
 }
 
+int read_symlinked(char *path, char **ptr, unsigned long long *sz)
+{
+    char *link = NULL; unsigned long long linksz = 0;
+    if (read_file(path, &link, &linksz))
+        return -1;
+
+    char link_str[0x400];
+    size_t max_strlen = sizeof link_str - 1;
+
+    size_t rseek = 0;
+    size_t wseek = 0;
+    _Bool initial_space = 1;
+    size_t last_non_space = 0;
+    char rchar;
+    while (rseek < linksz && wseek < max_strlen) {
+        rchar = link[rseek];
+
+        if (initial_space && (rchar == ' ' || rchar == '\n' || rchar == '\t' || rchar == '\r'))
+        {
+            rseek++;
+            continue;
+        }
+        if (initial_space) initial_space = 0;
+
+        if (wseek == 0 && rchar != '/')
+            break;
+
+        if (rchar == '\n')
+            break;
+
+        link_str[wseek] = rchar;
+        if (rchar != ' ' && rchar != '\t' && rchar != '\r')
+            last_non_space = wseek;
+        rseek++;
+        wseek++;
+    }
+    munmap(link, linksz);
+    if (wseek >= max_strlen && rseek < linksz)
+        return -1;
+    if (wseek == 0)
+        return -1;
+    link_str[last_non_space + 1] = '\0';
+
+    if (!read_file(link_str, ptr, sz))
+        return 0;
+
+    // try different usb storage in case its number have changed
+    char mnt[] = "/mnt/usb?/";
+    size_t substr_len = sizeof mnt - 1;
+    if (linksz > substr_len) {
+        for (int i = 0; i < substr_len; i++)
+        {
+            if (mnt[i] == '?')
+                link_str[i] = link_str[i] == '0' ? '1' : '0';
+            else if (mnt[i] != link_str[i])
+                return -1;
+        }
+    }
+    return read_file(link_str, ptr, sz);
+}
+
 // evf_open, evf_cancel, evf_close - some events for reboot
 int evf_open(char *);
 void evf_cancel(int, unsigned long long, unsigned long long);
@@ -209,7 +270,7 @@ void reboot_thread(void *_)
     evf_cancel(evf, 0x4000, 0);
     evf_close(evf);
     kill(1, SIGUSR1);
-    
+
     // Threads must not return, so we exit or hang.
     // A return would cause user thread fatal error
     thr_exit(NULL);
@@ -224,11 +285,11 @@ void alert(const char* msg)
         // Try standard path first, then common path
         void* handle = dlopen("/system/common/lib/libSceSysUtil.sprx", 0);
         if(!handle) handle = dlopen("libSceSysUtil.sprx", 0);
-        
+
         if(handle)
             sceSysUtilSendSystemNotificationWithText = dlsym(handle, "sceSysUtilSendSystemNotificationWithText");
     }
-    
+
     if(sceSysUtilSendSystemNotificationWithText)
         sceSysUtilSendSystemNotificationWithText(222, msg);
 }
@@ -248,11 +309,11 @@ int my_atoi(const char *s)
 
 static int pack_kexec_args(int vram_mb, u16 fw_ver, int sb_val)
 {
-    u32 sb_family = (u32)((sb_val >> 16) & 0xF); 
-    
+    u32 sb_family = (u32)((sb_val >> 16) & 0xF);
+
     return (int)(
-        ((sb_family & 0xF) << KEXEC_SB_SHIFT) | 
-        ((u32)fw_ver << KEXEC_FW_SHIFT)       | 
+        ((sb_family & 0xF) << KEXEC_SB_SHIFT) |
+        ((u32)fw_ver << KEXEC_FW_SHIFT)       |
         ((u32)vram_mb & KEXEC_VRAM_MASK)
     );
 }
@@ -319,15 +380,18 @@ void kernel_main(void)
 #ifndef HDD_SECOND_BOOT_PATH
 #define HDD_SECOND_BOOT_PATH "/user/system/boot/"
 #endif
+#ifndef SYMLINK_BOOT_PATH
+#define SYMLINK_BOOT_PATH "/data/linux/symlinked/"
+#endif
 
 int get_sb_id() {
     static t_sysctlbyname p_sysctlbyname = NULL;
 
     if (!p_sysctlbyname) {
         // Resolve it from libkernel.sprx which is always loaded
-        void* handle = dlopen("libkernel.sprx", 0); 
+        void* handle = dlopen("libkernel.sprx", 0);
         if (!handle) handle = dlopen("/system/common/lib/libkernel.sprx", 0);
-        
+
         p_sysctlbyname = (t_sysctlbyname)dlsym(handle, "sysctlbyname");
     }
 
@@ -394,13 +458,14 @@ int main(void)
     int vram_mb = 0;
 
 #define L(name, where, wheresz, is_fatal) \
-    if (read_file("/mnt/usb0/" name, where, wheresz) \
+    if (read_symlinked(SYMLINK_BOOT_PATH name, where, wheresz) \
+     && read_file("/mnt/usb0/" name, where, wheresz) \
      && read_file("/mnt/usb1/" name, where, wheresz) \
      && read_file(HDD_BOOT_PATH name, where, wheresz) \
      && read_file(HDD_SECOND_BOOT_PATH name, where, wheresz) \
      && is_fatal) { \
         alert("Failed to load file: " name "\nChecked paths:\n" \
-                "/mnt/usb0/" name "\n/mnt/usb1/" name "\n" \
+                SYMLINK_BOOT_PATH name "\n/mnt/usb0/" name "\n/mnt/usb1/" name "\n" \
                 HDD_BOOT_PATH name "\n" HDD_SECOND_BOOT_PATH name); \
         return 1; \
     }
